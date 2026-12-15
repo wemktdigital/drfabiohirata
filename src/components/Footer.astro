@@ -1,0 +1,160 @@
+---
+import { Image } from 'astro:assets';
+import { NAV_LINKS, SITE } from '../data/site';
+import WhatsappIcon from './WhatsappIcon.astro';
+import PhoneIcon from './PhoneIcon.astro';
+import logoFooter from '../assets/images/logo-footer.webp';
+import logoIcon from '../assets/images/logo-icon.webp';
+---
+
+<footer
+  class="relative overflow-hidden bg-[#001F3F] text-white [content-visibility:auto] [contain-intrinsic-size:auto_520px]"
+>
+  <!-- Subtle foot watermark on bottom-left matching live site -->
+  <Image
+    src={logoIcon}
+    alt=""
+    aria-hidden="true"
+    width={420}
+    height={420}
+    loading="lazy"
+    decoding="async"
+    class="pointer-events-none select-none absolute -bottom-10 -left-12 w-[320px] md:w-[400px] opacity-[0.04] brightness-0 invert"
+  />
+
+  <div class="relative z-10 mx-auto max-w-[1260px] px-6 pt-16 pb-10 lg:px-10">
+    <div class="grid grid-cols-1 gap-12 md:grid-cols-12 md:gap-8">
+      <!-- Column 1: Logo + CFM Ethics + Social Icons -->
+      <div class="md:col-span-5">
+        <a href="/" class="inline-block" aria-label={SITE.name}>
+          <Image
+            src={logoFooter}
+            alt="Dr. Fábio Hirata - Ortopedia e Traumatologia, Cirurgia do Pé e Tornozelo"
+            width={280}
+            height={52}
+            loading="lazy"
+            decoding="async"
+            class="h-auto w-[240px] sm:w-[270px]"
+          />
+        </a>
+
+        <p class="mt-6 max-w-[390px] font-body text-[13.5px] leading-[1.7] text-white/85">
+          {SITE.ethicsNotice}
+        </p>
+
+        <div class="mt-6 flex items-center gap-3">
+          <a
+            href={SITE.doctor.whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="WhatsApp do Dr. Fábio Hirata"
+            class="capturar-whatsapp whatsapp agendar-consulta inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#92B2BA] text-white transition-all duration-200 hover:bg-[#24D165] active:scale-[0.96]"
+          >
+            <WhatsappIcon size={18} />
+          </a>
+
+          <a
+            href={SITE.doctor.phoneHref}
+            aria-label="Ligar para o consultório do Dr. Fábio Hirata"
+            class="capturar-telefone telefone inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#92B2BA] text-white transition-all duration-200 hover:bg-[#7EA0A9] active:scale-[0.96]"
+          >
+            <PhoneIcon size={16} />
+          </a>
+
+          <a
+            href={SITE.doctor.instagramUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Instagram do Dr. Fábio Hirata"
+            class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#92B2BA] text-white transition-all duration-200 hover:bg-[#7EA0A9] active:scale-[0.96]"
+          >
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 448 512" fill="currentColor">
+              <path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z" />
+            </svg>
+          </a>
+
+          <a
+            href={`mailto:${SITE.doctor.email}`}
+            aria-label="Enviar e-mail para o Dr. Fábio Hirata"
+            class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#92B2BA] text-white transition-all duration-200 hover:bg-[#7EA0A9] active:scale-[0.96]"
+          >
+            <svg aria-hidden="true" width="17" height="17" viewBox="0 0 512 512" fill="currentColor">
+              <path d="M502.3 190.8c3.9-3.1 9.7-.2 9.7 4.7V400c0 26.5-21.5 48-48 48H48c-26.5 0-48-21.5-48-48V195.6c0-5 5.7-7.8 9.7-4.7 22.4 17.4 52.1 39.5 154.1 113.6 21.1 15.4 56.7 47.8 92.2 47.6 35.7.3 72-32.8 92.3-47.6 102-74.1 131.6-96.3 154-113.7zM256 320c23.2.4 56.6-29.2 73.4-41.4 132.7-96.3 142.8-104.7 173.4-128.7 5.8-4.5 9.2-11.5 9.2-18.9v-19c0-26.5-21.5-48-48-48H48C21.5 64 0 85.5 0 112v19c0 7.4 3.4 14.3 9.2 18.9 30.6 23.9 40.7 32.4 173.4 128.7 16.8 12.2 50.2 41.8 73.4 41.4z" />
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Column 2: Menu -->
+      <div class="md:col-span-3">
+        <h2 class="font-heading text-[22px] font-bold text-white">Menu</h2>
+        <ul class="mt-4 flex flex-col gap-3">
+          {NAV_LINKS.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                class="font-body text-[15px] text-white/90 transition-colors duration-200 hover:text-[#92B2BA]"
+              >
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Column 3: CTA -->
+      <div class="md:col-span-4 flex flex-col justify-center">
+        <h2 class="font-heading text-[20px] lg:text-[21px] font-semibold leading-[1.4] text-white">
+          Entre em contato e tire suas dúvidas sobre os tratamentos disponíveis com o Ortopedista Dr. Fábio Hirata.
+        </h2>
+
+        <div class="mt-7">
+          <a
+            href={SITE.doctor.whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="capturar-whatsapp whatsapp agendar-consulta inline-flex items-center justify-center gap-2.5 rounded-full bg-[#128740] px-8 py-4 font-heading text-[15px] font-semibold text-white shadow-md transition-all duration-200 hover:bg-[#0E6F34] active:scale-[0.98]"
+          >
+            <WhatsappIcon size={18} />
+            <span class="whatsapp agendar-consulta">Agende sua consulta particular</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom divider + copyright -->
+    <div class="mt-12 border-t border-white/30 pt-7 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <p class="max-w-[540px] font-body text-[13.5px] leading-[1.6] text-white/85">
+        {SITE.copyright}
+      </p>
+
+      <div class="flex flex-wrap items-center gap-x-2 gap-y-1 pr-14 sm:pr-16 font-body text-[12.5px] text-white/75">
+        <a href="/politica-de-privacidade/" class="hover:text-white transition-colors">
+          Política de Privacidade
+        </a>
+        <span aria-hidden="true">·</span>
+        <a href="/termos-de-uso/" class="hover:text-white transition-colors">
+          Termos de Uso
+        </a>
+        <span aria-hidden="true">·</span>
+        <a
+          href="https://wemarketingmedico.com.br/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hover:text-white transition-colors"
+        >
+          Marketing Médico
+        </a>
+        <span>&amp;</span>
+        <a
+          href="https://wemarketingdigital.com.br"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hover:text-white transition-colors"
+        >
+          Criação de Sites
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>

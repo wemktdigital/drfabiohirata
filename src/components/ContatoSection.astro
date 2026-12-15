@@ -1,0 +1,320 @@
+---
+import { SITE } from '../data/site';
+import WhatsappIcon from './WhatsappIcon.astro';
+---
+
+<section
+  id="contato"
+  class="bg-white py-16 md:py-24 [content-visibility:auto] [contain-intrinsic-size:auto_560px]"
+>
+  <div class="mx-auto max-w-[1220px] px-6 lg:px-10">
+    <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+      <!-- Left Contact Details -->
+      <div class="lg:col-span-6">
+        <p class="font-heading text-[20px] font-medium text-[#537680]">Contato</p>
+        <h2 class="mt-2 font-heading text-[30px] md:text-[32px] font-bold text-[#001F3F]">
+          Contatos
+        </h2>
+        <p class="mt-4 max-w-[460px] font-body text-[15px] leading-[1.7] text-[#4B4B4B]">
+          Precisa de um ortopedista urgente? Entre em contato pelo WhatsApp e agende seu atendimento.
+        </p>
+
+        <ul class="mt-8 space-y-5 font-body text-[15px] text-[#4B4B4B]">
+          <li>
+            <a
+              href="/obrigado-whatsapp/"
+              data-astro-reload
+              class="capturar-whatsapp whatsapp agendar-consulta inline-flex items-center gap-4 text-[#4B4B4B] transition-colors hover:text-[#001F3F]"
+            >
+              <span class="whatsapp agendar-consulta inline-flex h-8 w-8 shrink-0 items-center justify-center text-[#92B2BA]">
+                <WhatsappIcon size={24} />
+              </span>
+              <span class="whatsapp agendar-consulta font-medium">{SITE.doctor.phoneDisplay}</span>
+            </a>
+          </li>
+
+          <li class="flex items-start gap-4">
+            <span class="inline-flex h-8 w-8 shrink-0 items-center justify-center text-[#92B2BA]">
+              <svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+            </span>
+            <a
+              href={SITE.doctor.mapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="leading-[1.65] text-[#4B4B4B] transition-colors hover:text-[#001F3F]"
+            >
+              {SITE.doctor.address.full}
+            </a>
+          </li>
+
+          <li class="flex items-start gap-4">
+            <span class="inline-flex h-8 w-8 shrink-0 items-center justify-center text-[#92B2BA]">
+              <svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10" />
+                <polyline points="12 6 12 12 16 14" />
+              </svg>
+            </span>
+            <span class="leading-[1.65]">{SITE.doctor.hours}</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Right Google Maps Lazy Embed (IntersectionObserver for zero initial overhead) -->
+      <div class="lg:col-span-6">
+        <div class="overflow-hidden rounded-[20px] border border-slate-200/80 bg-white p-2 shadow-[0_10px_30px_rgba(0,0,0,0.08)]">
+          <div
+            data-lazy-map
+            data-map-src={SITE.doctor.mapsEmbedUrl}
+            data-map-title="Localização do consultório Dr. Fábio Hirata – Ortopedia e Traumatologia"
+            class="flex h-[340px] sm:h-[380px] w-full flex-col items-center justify-center rounded-[14px] bg-[#EEF3F5] px-6 text-center"
+          >
+            <p class="font-heading text-[15px] font-semibold text-[#001F3F]">
+              Consultório Dr. Fábio Hirata · Vila Nova Conceição
+            </p>
+            <p class="mt-1.5 font-body text-[13.5px] text-[#4B4B4B]">
+              {SITE.doctor.address.full}
+            </p>
+            <a
+              href={SITE.doctor.mapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mt-4 inline-flex items-center justify-center rounded-full bg-[#001F3F] px-6 py-2.5 font-heading text-[13.5px] font-semibold text-white transition-colors hover:bg-[#00152B]"
+            >
+              Abrir no Google Maps
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact Form Band -->
+<section class="bg-[#F3F3F3] py-16 md:py-24 [content-visibility:auto] [contain-intrinsic-size:auto_580px]">
+  <div class="mx-auto max-w-[600px] px-6">
+    <h2 class="font-heading text-[30px] md:text-[32px] font-bold text-[#001F3F]">
+      Entre em contato
+    </h2>
+    <p class="mt-3 font-body text-[15px] leading-[1.65] text-[#4B4B4B]">
+      Envie seus dados de contato para agendar seu ortopedista agora mesmo ou agende pelo
+      <a
+        href={SITE.doctor.whatsappWaMe}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="capturar-whatsapp whatsapp agendar-consulta font-semibold text-[#001F3F] underline underline-offset-2 hover:text-[#24D165]"
+      >
+        <span class="whatsapp agendar-consulta">WhatsApp</span>
+      </a>.
+    </p>
+
+    <form id="contato-form" data-email={SITE.doctor.email} class="mt-7 space-y-4" novalidate>
+      <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
+      <div>
+        <label for="contato-nome" class="sr-only">Nome</label>
+        <input
+          id="contato-nome"
+          name="nome"
+          type="text"
+          required
+          placeholder="Nome"
+          autocomplete="name"
+          class="w-full rounded-[4px] border border-[#69727D]/55 bg-white px-4 py-3 font-body text-[15px] text-[#333333] placeholder:text-[#777777] focus:border-[#001F3F] focus:outline-none"
+        />
+      </div>
+
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div>
+          <label for="contato-telefone" class="sr-only">Telefone</label>
+          <input
+            id="contato-telefone"
+            name="telefone"
+            type="tel"
+            required
+            placeholder="Telefone"
+            autocomplete="tel"
+            class="w-full rounded-[4px] border border-[#69727D]/55 bg-white px-4 py-3 font-body text-[15px] text-[#333333] placeholder:text-[#777777] focus:border-[#001F3F] focus:outline-none"
+          />
+        </div>
+
+        <div>
+          <label for="contato-email" class="sr-only">E-mail</label>
+          <input
+            id="contato-email"
+            name="email"
+            type="email"
+            required
+            placeholder="E-mail"
+            autocomplete="email"
+            class="w-full rounded-[4px] border border-[#69727D]/55 bg-white px-4 py-3 font-body text-[15px] text-[#333333] placeholder:text-[#777777] focus:border-[#001F3F] focus:outline-none"
+          />
+        </div>
+      </div>
+
+      <div>
+        <label for="contato-mensagem" class="sr-only">Mensagem</label>
+        <textarea
+          id="contato-mensagem"
+          name="mensagem"
+          rows="4"
+          required
+          placeholder="Mensagem"
+          class="w-full rounded-[4px] border border-[#69727D]/55 bg-white px-4 py-3 font-body text-[15px] text-[#333333] placeholder:text-[#777777] focus:border-[#001F3F] focus:outline-none"
+        ></textarea>
+      </div>
+
+      <div class="flex items-start gap-2.5 pt-1">
+        <input
+          id="contato-termos"
+          name="termos"
+          type="checkbox"
+          required
+          class="mt-1 h-4 w-4 rounded border-[#69727D] accent-[#001F3F]"
+        />
+        <label for="contato-termos" class="font-body text-[14px] leading-[1.55] text-[#4B4B4B]">
+          Concordo com o envio dos dados para contatos futuros.
+          <a href="/politica-de-privacidade/" class="text-[#034686] underline underline-offset-2 hover:text-[#001F3F]">
+            Consulte as políticas de privacidade
+          </a>.
+        </label>
+      </div>
+
+      <p id="contato-feedback" role="status" aria-live="polite" class="hidden rounded-lg px-4 py-3 text-[14px] font-medium"></p>
+
+      <button
+        id="contato-submit"
+        type="submit"
+        class="w-full cursor-pointer rounded-[4px] bg-[#001F3F] px-6 py-3.5 font-heading text-[15.5px] font-semibold text-white transition-all duration-200 hover:bg-[#00152B] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-65"
+      >
+        Enviar
+      </button>
+    </form>
+  </div>
+</section>
+
+<script>
+  function initContactForm() {
+    const form = document.getElementById('contato-form') as HTMLFormElement | null;
+    const feedback = document.getElementById('contato-feedback');
+    const submitBtn = document.getElementById('contato-submit') as HTMLButtonElement | null;
+    if (!form || !feedback || !submitBtn || form.dataset.bound === 'true') return;
+    form.dataset.bound = 'true';
+
+    const contactEmail = form.dataset.email || 'contato@drfabiohirata.com.br';
+
+    function showFeedback(message: string, isError: boolean) {
+      if (!feedback) return;
+      feedback.textContent = message;
+      feedback.className = isError
+        ? 'rounded-lg bg-red-50 border border-red-200 px-4 py-3 text-[14px] font-medium text-red-800'
+        : 'rounded-lg bg-emerald-50 border border-emerald-200 px-4 py-3 text-[14px] font-medium text-emerald-900';
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const nome = (form.elements.namedItem('nome') as HTMLInputElement | null)?.value.trim() || '';
+      const telefone = (form.elements.namedItem('telefone') as HTMLInputElement | null)?.value.trim() || '';
+      const email = (form.elements.namedItem('email') as HTMLInputElement | null)?.value.trim() || '';
+      const mensagem = (form.elements.namedItem('mensagem') as HTMLTextAreaElement | null)?.value.trim() || '';
+      const termos = Boolean((form.elements.namedItem('termos') as HTMLInputElement | null)?.checked);
+      const honey = (form.elements.namedItem('_honey') as HTMLInputElement | null)?.value.trim() || '';
+
+      if (honey) return;
+
+      if (!nome || !telefone || !email || !mensagem || !termos) {
+        showFeedback('Por favor, preencha todos os campos e aceite a política de privacidade.', true);
+        return;
+      }
+
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        showFeedback('Por favor, informe um e-mail válido.', true);
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Enviando...';
+
+      try {
+        const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(contactEmail)}`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify({
+            nome,
+            telefone,
+            email,
+            mensagem,
+            _replyto: email,
+            _subject: `Novo contato pelo site - ${nome}`,
+            _template: 'table',
+            _captcha: 'false',
+          }),
+        });
+
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || data.success === 'false' || data.success === false) {
+          throw new Error(data.message || 'Falha no envio');
+        }
+
+        showFeedback('Mensagem enviada com sucesso! Nossa equipe entrará em contato em breve.', false);
+        form.reset();
+      } catch (err) {
+        showFeedback(
+          'Não foi possível enviar sua mensagem agora. Por favor, tente novamente ou entre em contato pelo WhatsApp.',
+          true
+        );
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Enviar';
+      }
+    });
+  }
+
+  function initLazyMaps() {
+    const containers = document.querySelectorAll('[data-lazy-map]');
+    containers.forEach((el) => {
+      const box = el as HTMLElement;
+      if (box.dataset.bound === 'true') return;
+      box.dataset.bound = 'true';
+
+      const load = () => {
+        const src = box.dataset.mapSrc;
+        if (!src || box.dataset.loaded === 'true') return;
+        box.dataset.loaded = 'true';
+        const iframe = document.createElement('iframe');
+        iframe.src = src;
+        iframe.title = box.dataset.mapTitle || 'Mapa do consultório';
+        iframe.loading = 'lazy';
+        iframe.referrerPolicy = 'no-referrer-when-downgrade';
+        iframe.className = 'h-[340px] sm:h-[380px] w-full rounded-[14px] border-0';
+        box.replaceWith(iframe);
+      };
+
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            if (entries.some((e) => e.isIntersecting)) {
+              io.disconnect();
+              load();
+            }
+          },
+          { rootMargin: '450px 0px' }
+        );
+        io.observe(box);
+      } else {
+        load();
+      }
+    });
+  }
+
+  initContactForm();
+  initLazyMaps();
+  document.addEventListener('astro:after-swap', () => {
+    initContactForm();
+    initLazyMaps();
+  });
+</script>

@@ -1,0 +1,18 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ArchiveBanner from '../../components/ArchiveBanner.astro';
+import PatologiasSection from '../../components/PatologiasSection.astro';
+import ReviewsSection from '../../components/ReviewsSection.astro';
+import ContatoSection from '../../components/ContatoSection.astro';
+---
+
+<Layout
+  title="Tratamentos - Dr. Fábio Hirata"
+  description="Conheça as principais patologias e tratamentos do pé e tornozelo realizados pelo Dr. Fábio Hirata, ortopedista especialista em São Paulo."
+  canonicalPath="/tratamentos/"
+>
+  <ArchiveBanner title="Tratamentos" breadcrumbLabel="Tratamentos" titleFont="serif" />
+  <PatologiasSection showHeading={false} columns={3} />
+  <ReviewsSection />
+  <ContatoSection />
+</Layout>

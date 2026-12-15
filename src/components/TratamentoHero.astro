@@ -1,0 +1,61 @@
+---
+import { Image } from 'astro:assets';
+import { SITE } from '../data/site';
+import WhatsappIcon from './WhatsappIcon.astro';
+import drFabioAvatar from '../assets/images/dr-fabio-avatar.webp';
+
+interface Props {
+  title: string;
+  ctaHref?: string;
+}
+
+const { title, ctaHref = SITE.doctor.whatsappUrl } = Astro.props;
+const isExternal = ctaHref.startsWith('http');
+---
+
+<section
+  class="relative isolate w-full py-12 md:py-16 text-center text-white"
+  style="background-image: linear-gradient(237deg, rgba(146, 178, 186, 0.25) 0%, #4B4B4B 100%);"
+>
+  <div class="mx-auto max-w-[960px] px-6 flex flex-col items-center">
+    <div class="h-[175px] w-[175px] sm:h-[200px] sm:w-[200px] overflow-hidden rounded-full bg-[#333333] shadow-[0_10px_28px_rgba(0,0,0,0.22)]">
+      <Image
+        src={drFabioAvatar}
+        alt="Dr. Fábio Hirata - Ortopedia e Traumatologia"
+        width={240}
+        height={240}
+        loading="eager"
+        decoding="sync"
+        fetchpriority="high"
+        class="h-full w-full object-cover"
+      />
+    </div>
+
+    <p class="mt-5 font-heading text-[15px] sm:text-[16px] font-semibold text-white">
+      Dr. Fábio Hirata - Ortopedia e Traumatologia
+    </p>
+    <p class="mt-1 font-body text-[13.5px] text-white/90">
+      {SITE.doctor.crmRqeLine}
+    </p>
+
+    <h1 class="mt-7 font-heading text-[30px] sm:text-[36px] md:text-[40px] font-bold leading-[1.18] text-white">
+      {title}
+      <span class="mt-1.5 block text-[15px] sm:text-[16px] font-normal text-white/95">
+        em São Paulo - SP
+      </span>
+    </h1>
+
+    <div class="mt-8">
+      <a
+        href={ctaHref}
+        target={isExternal ? '_blank' : undefined}
+        rel={isExternal ? 'noopener noreferrer' : undefined}
+        data-astro-reload={!isExternal ? '' : undefined}
+        class="capturar-whatsapp whatsapp agendar-consulta inline-flex items-center justify-center gap-2.5 rounded-full bg-[#128740] px-10 py-4 font-heading text-[15px] font-semibold text-white shadow-[0_8px_22px_rgba(18,135,64,0.35)] transition-all duration-200 hover:bg-[#0E6F34] active:scale-[0.98]"
+      >
+        <WhatsappIcon size={18} />
+        <span class="whatsapp agendar-consulta">Agendar atendimento</span>
+      </a>
+    </div>
+  </div>
+</section>

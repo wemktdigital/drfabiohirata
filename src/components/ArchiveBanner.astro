@@ -1,0 +1,50 @@
+---
+import { getOptimizedBannerBg } from '../utils/heroImages';
+
+interface Props {
+  title: string;
+  breadcrumbLabel: string;
+  titleFont?: 'serif' | 'sans';
+}
+
+const { title, breadcrumbLabel, titleFont = 'serif' } = Astro.props;
+const bg = await getOptimizedBannerBg();
+---
+
+<section class="relative isolate overflow-hidden bg-[#001F3F] py-12 md:py-16 text-white">
+  <picture class="pointer-events-none absolute inset-0 -z-20 h-full w-full">
+    <source media="(min-width: 768px)" srcset={bg.desktop.src} type="image/webp" />
+    <img
+      src={bg.mobile.src}
+      alt=""
+      aria-hidden="true"
+      loading="eager"
+      decoding="async"
+      fetchpriority="low"
+      class="h-full w-full object-cover opacity-[0.16]"
+    />
+  </picture>
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10 bg-[#001F3F]/85"></div>
+
+  <div class="mx-auto flex max-w-[1260px] flex-col gap-4 px-6 sm:flex-row sm:items-center sm:justify-between lg:px-10">
+    <h1
+      class={
+        titleFont === 'serif'
+          ? 'font-banner text-[32px] md:text-[40px] font-normal leading-[1.2] text-white'
+          : 'font-heading text-[26px] md:text-[32px] font-bold leading-[1.25] text-white max-w-[900px]'
+      }
+    >
+      {title}
+    </h1>
+
+    <nav aria-label="Navegação estrutural" class="shrink-0 font-heading text-[14px] text-white/85">
+      <ol class="flex items-center gap-2">
+        <li>
+          <a href="/" class="transition-colors hover:text-[#92B2BA]">Home</a>
+        </li>
+        <li aria-hidden="true" class="text-white/60">&gt;</li>
+        <li aria-current="page" class="text-white">{breadcrumbLabel}</li>
+      </ol>
+    </nav>
+  </div>
+</section>

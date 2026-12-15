@@ -1,0 +1,145 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import ArchiveBanner from '../components/ArchiveBanner.astro';
+import TratamentoSingleView from '../components/TratamentoSingleView.astro';
+import ReviewsSection from '../components/ReviewsSection.astro';
+import ContatoSection from '../components/ContatoSection.astro';
+import { SITE } from '../data/site';
+import { TREATMENT_LANDING_PAGES, type TreatmentLandingPage } from '../data/landingPages';
+
+type PageProps =
+  | { kind: 'blog'; entry: CollectionEntry<'blog'> }
+  | { kind: 'lp'; lp: TreatmentLandingPage };
+
+export async function getStaticPaths() {
+  const lpEntries = Object.values(TREATMENT_LANDING_PAGES);
+  const lpSlugs = new Set(lpEntries.map((x) => x.slug));
+
+  const lpPaths = lpEntries.map((lp) => ({
+    params: { slug: lp.slug },
+    props: { kind: 'lp' as const, lp },
+  }));
+
+  const blogEntries = await getCollection('blog', (entry) => !entry.data.draft && !lpSlugs.has(entry.id));
+  const blogPaths = blogEntries.map((entry) => ({
+    params: { slug: entry.id },
+    props: { kind: 'blog' as const, entry },
+  }));
+
+  return [...lpPaths, ...blogPaths];
+}
+
+const props = Astro.props as PageProps;
+
+const rendered = props.kind === 'blog' ? await render(props.entry) : null;
+const BlogContent = rendered?.Content;
+
+const blogDateIso =
+  props.kind === 'blog' && props.entry.data.date
+    ? props.entry.data.date.toISOString().slice(0, 10)
+    : '';
+const blogDateBr = blogDateIso ? blogDateIso.split('-').reverse().join('/') : '';
+const blogDescription =
+  props.kind === 'blog'
+    ? props.entry.data.description || props.entry.data.excerpt || SITE.defaultDescription
+    : SITE.defaultDescription;
+---
+
+{props.kind === 'lp' && (
+  <Layout
+    title={props.lp.seoTitle}
+    description={props.lp.seoDescription}
+    canonicalPath={`/${props.lp.slug}/`}
+  >
+    <TratamentoSingleView
+      title={props.lp.heroTitle}
+      contentHeading={props.lp.contentHeading}
+      blocks={props.lp.blocks}
+      ctaHref={props.lp.heroCtaHref}
+    />
+  </Layout>
+)}
+
+{props.kind === 'blog' && BlogContent && (
+  <Layout
+    title={`${props.entry.data.title} - ${SITE.name}`}
+    description={blogDescription}
+    canonicalPath={`/${props.entry.id}/`}
+    preloadFonts
+    schema={{
+      '@context': 'https://schema.org',
+      '@type': 'Article',
+      headline: props.entry.data.title,
+      ...(blogDateIso ? { datePublished: blogDateIso } : {}),
+      author: {
+        '@type': 'Physician',
+        name: SITE.name,
+        url: SITE.url,
+      },
+      publisher: {
+        '@type': 'Organization',
+        name: SITE.name,
+        url: SITE.url,
+      },
+      mainEntityOfPage: `${SITE.url}/${props.entry.id}/`,
+    }}
+  >
+    <ArchiveBanner title={props.entry.data.title} breadcrumbLabel="Blog" titleFont="sans" />
+
+    <article class="bg-white py-12 md:py-16">
+      <div class="mx-auto max-w-[960px] px-6 lg:px-10">
+        <div class="mb-8 flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4 text-[13.5px] text-[#69727D]">
+          <a
+            href="/blog/"
+            class="inline-flex items-center gap-1.5 font-heading font-semibold text-[#034686] transition-colors hover:text-[#001F3F]"
+          >
+            <span aria-hidden="true">←</span>
+            <span>Voltar para o Blog</span>
+          </a>
+          {blogDateIso && <time datetime={blogDateIso}>Publicado em {blogDateBr}</time>}
+        </div>
+
+        {props.entry.data.img && (
+          <div class="mb-8 overflow-hidden rounded-2xl border border-slate-100 bg-[#F3F3F3]">
+            <Image
+              src={props.entry.data.img}
+              alt={props.entry.data.title}
+              width={960}
+              height={540}
+              loading="eager"
+              decoding="async"
+              class="h-auto w-full object-cover"
+            />
+          </div>
+        )}
+
+        {props.entry.data.audio && (
+          <aside class="mb-8 rounded-xl border border-slate-200 bg-[#f8fafc] p-5">
+            <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+              <p class="font-heading text-[16px] font-bold text-[#0f172a] flex items-center gap-2">
+                <span aria-hidden="true">🎧</span>
+                <span>Áudio do artigo</span>
+              </p>
+              <p class="font-body text-[13.5px] italic text-[#475569] line-clamp-1">
+                {props.entry.data.title}
+              </p>
+            </div>
+            <audio controls preload="none" class="w-full">
+              <source src={props.entry.data.audio} type="audio/mpeg" />
+              Seu navegador não suporta a reprodução de áudio.
+            </audio>
+          </aside>
+        )}
+
+        <div class="blog-article-body">
+          <BlogContent />
+        </div>
+      </div>
+    </article>
+
+    <ReviewsSection />
+    <ContatoSection />
+  </Layout>
+)}

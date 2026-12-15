@@ -1,0 +1,89 @@
+---
+import { Image } from 'astro:assets';
+import { FORMACAO_BULLETS, SITE } from '../data/site';
+import WhatsappIcon from './WhatsappIcon.astro';
+import drFabioSobre from '../assets/images/dr-fabio-sobre.webp';
+import logoIcon from '../assets/images/logo-icon.webp';
+
+interface Props {
+  ctaLabel?: string;
+  ctaHref?: string;
+}
+
+const {
+  ctaLabel = 'Agendar consulta',
+  ctaHref = SITE.doctor.whatsappWaMe,
+} = Astro.props;
+
+const isExternal = ctaHref.startsWith('http');
+---
+
+<section
+  id="formacao"
+  class="relative overflow-hidden bg-[#F3F3F3] py-16 md:py-24 [content-visibility:auto] [contain-intrinsic-size:auto_780px]"
+>
+  <!-- Subtle foot watermark on bottom-right matching live site -->
+  <Image
+    src={logoIcon}
+    alt=""
+    aria-hidden="true"
+    width={480}
+    height={480}
+    loading="lazy"
+    decoding="async"
+    class="pointer-events-none select-none absolute right-0 bottom-0 w-[300px] md:w-[440px] opacity-[0.035] grayscale brightness-0"
+  />
+
+  <div class="relative z-10 mx-auto max-w-[1220px] px-6 lg:px-10">
+    <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
+      <!-- Doctor Portrait -->
+      <div class="lg:col-span-5 flex justify-center">
+        <div class="w-full max-w-[420px] overflow-hidden rounded-[28px] border-[8px] border-white bg-white shadow-[0_14px_34px_rgba(0,0,0,0.08)]">
+          <Image
+            src={drFabioSobre}
+            alt="Dr. Fábio Yuiti Hirata - Ortopedista Especialista em Pé e Tornozelo em São Paulo"
+            width={640}
+            height={960}
+            loading="lazy"
+            decoding="async"
+            class="h-auto w-full object-cover"
+          />
+        </div>
+      </div>
+
+      <!-- Bio & Credentials -->
+      <div class="lg:col-span-7">
+        <p class="font-heading text-[20px] font-medium text-[#4F737D]">Formação</p>
+        <h2 class="mt-2 font-heading text-[28px] md:text-[32px] font-bold leading-[1.2] text-[#001F3F]">
+          {SITE.doctor.fullName}
+        </h2>
+
+        <ul class="mt-6 space-y-3.5 font-body text-[15px] leading-[1.7] text-[#4B4B4B]">
+          {FORMACAO_BULLETS.map((bullet) => (
+            <li>{bullet}</li>
+          ))}
+        </ul>
+
+        <div class="mt-9 flex flex-wrap items-center gap-4">
+          <a
+            href={ctaHref}
+            target={isExternal ? '_blank' : undefined}
+            rel={isExternal ? 'noopener noreferrer' : undefined}
+            data-astro-reload={!isExternal ? '' : undefined}
+            class="capturar-whatsapp whatsapp agendar-consulta inline-flex items-center justify-center gap-2.5 rounded-full bg-[#4E727C] px-9 py-4 font-heading text-[15px] font-medium text-white shadow-sm transition-all duration-200 hover:bg-[#3F6069] active:scale-[0.98]"
+          >
+            <WhatsappIcon size={17} />
+            <span class="whatsapp agendar-consulta">{ctaLabel}</span>
+          </a>
+
+          <a
+            href="#estrutura"
+            class="inline-flex items-center justify-center rounded-full border border-[#001F3F]/20 bg-transparent px-9 py-4 font-heading text-[15px] font-medium text-[#001F3F] transition-all duration-200 hover:border-[#001F3F] hover:bg-[#001F3F] hover:text-white active:scale-[0.98]"
+          >
+            Como chegar
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

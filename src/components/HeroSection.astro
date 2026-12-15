@@ -1,0 +1,86 @@
+---
+import { SITE } from '../data/site';
+import { getOptimizedHeroImages } from '../utils/heroImages';
+import WhatsappIcon from './WhatsappIcon.astro';
+
+interface Props {
+  title?: string;
+  eyebrow?: string;
+  subtitle?: string;
+  ctaLabel?: string;
+  ctaHref?: string;
+}
+
+const {
+  title = 'Ortopedista e Traumatologista com especialidade em Pé e Tornozelo',
+  eyebrow = 'Médico ortopedista em São Paulo',
+  subtitle = 'Agende seu ortopedista hoje mesmo, de forma rápida e simples pelo WhatsApp.',
+  ctaLabel = 'Agende sua consulta',
+  ctaHref = SITE.doctor.whatsappWaMe,
+} = Astro.props;
+
+const heroImages = await getOptimizedHeroImages();
+---
+
+<section class="relative isolate flex min-h-[600px] md:min-h-[700px] w-full items-end md:items-center overflow-hidden bg-[#2b2d2f] pt-52 pb-12 md:py-16">
+  <!-- LCP Hero Background Picture -->
+  <picture class="pointer-events-none absolute inset-0 -z-20 h-full w-full">
+    <source media="(min-width: 768px)" srcset={heroImages.desktop.src} type="image/webp" />
+    <img
+      src={heroImages.mobile.src}
+      alt="Dr. Fábio Hirata - Ortopedista Especialista em Pé e Tornozelo em São Paulo"
+      width={1536}
+      height={1025}
+      loading="eager"
+      decoding="sync"
+      fetchpriority="high"
+      class="h-full w-full object-cover object-[66%_12%] md:object-center"
+    />
+  </picture>
+
+  <!-- Exact gradient overlay from live site -->
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute inset-0 -z-10"
+    style="background-image: linear-gradient(237deg, rgba(146, 178, 186, 0.12) 0%, rgba(75, 75, 75, 0.92) 100%);"
+  ></div>
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-t from-[#2a2c2e]/85 via-[#2a2c2e]/30 to-transparent md:hidden"
+  ></div>
+
+  <div class="mx-auto w-full max-w-[1260px] px-6 lg:px-10">
+    <div class="max-w-[580px]">
+      <h1 class="font-heading text-[28px] sm:text-[34px] md:text-[40px] font-bold leading-[1.2] text-white">
+        {title}
+      </h1>
+
+      <p class="mt-4 font-heading text-[13px] md:text-[14px] font-medium uppercase tracking-[0.26em] text-white/95">
+        {eyebrow}
+      </p>
+
+      <p class="mt-5 max-w-[500px] font-heading text-[14.5px] md:text-[15px] font-light leading-[1.65] text-white/90">
+        {subtitle}
+      </p>
+
+      <div class="mt-8">
+        <a
+          href={ctaHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="capturar-whatsapp whatsapp agendar-consulta inline-flex items-center justify-center gap-2.5 rounded-full bg-[#128740] px-10 py-[18px] font-heading text-[15px] font-semibold text-white shadow-[0_8px_24px_rgba(18,135,64,0.35)] transition-all duration-200 hover:bg-[#0E6F34] active:scale-[0.98]"
+        >
+          <WhatsappIcon size={18} />
+          <span class="whatsapp agendar-consulta">{ctaLabel}</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Subtle bottom diagonal divider into #F3F3F3 -->
+  <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 bottom-0 h-[10px] overflow-hidden">
+    <svg viewBox="0 0 1440 10" preserveAspectRatio="none" class="h-full w-full fill-[#F3F3F3]">
+      <polygon points="0,10 1440,0 1440,10" />
+    </svg>
+  </div>
+</section>

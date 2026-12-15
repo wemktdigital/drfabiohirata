@@ -1,0 +1,30 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import TratamentoSingleView from '../../components/TratamentoSingleView.astro';
+import { TRATAMENTOS, type TratamentoItem } from '../../data/tratamentos';
+
+export function getStaticPaths() {
+  return TRATAMENTOS.map((item) => ({
+    params: { slug: item.slug },
+    props: { item },
+  }));
+}
+
+interface Props {
+  item: TratamentoItem;
+}
+
+const { item } = Astro.props;
+---
+
+<Layout
+  title={item.seoTitle}
+  description={item.seoDescription}
+  canonicalPath={`/tratamentos/${item.slug}/`}
+>
+  <TratamentoSingleView
+    title={item.title}
+    contentHeading={item.title}
+    blocks={item.blocks}
+  />
+</Layout>

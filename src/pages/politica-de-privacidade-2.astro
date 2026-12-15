@@ -1,0 +1,32 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ArchiveBanner from '../components/ArchiveBanner.astro';
+import ReviewsSection from '../components/ReviewsSection.astro';
+import ContatoSection from '../components/ContatoSection.astro';
+---
+
+<Layout
+  title="Política de Privacidade - Dr. Fábio Hirata"
+  description="Política de Privacidade do site do Dr. Fábio Hirata conforme a LGPD e o Código de Ética Médica."
+  canonicalPath="/politica-de-privacidade/"
+  noindex={true}
+>
+  <ArchiveBanner title="Política de Privacidade" breadcrumbLabel="Política de Privacidade" titleFont="serif" />
+
+  <article class="bg-white py-14 md:py-20">
+    <div class="legal-prose mx-auto max-w-[900px] px-6 lg:px-10">
+      <p>
+        O Dr. Fábio Hirata valoriza a privacidade e a segurança das informações dos usuários. Esta política de privacidade descreve como coletamos, usamos e protegemos os dados pessoais de acordo com a Lei Geral de Proteção de Dados (LGPD) e o Código de Ética Médica Brasileira.
+      </p>
+      <p>
+        Consulte a versão canônica em{' '}
+        <a href="/politica-de-privacidade/" class="text-[#034686] underline underline-offset-2">
+          Política de Privacidade
+        </a>.
+      </p>
+    </div>
+  </article>
+
+  <ReviewsSection />
+  <ContatoSection />
+</Layout>

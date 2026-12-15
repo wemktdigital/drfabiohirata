@@ -1,0 +1,130 @@
+---
+import { Image } from 'astro:assets';
+import { NAV_LINKS, SITE } from '../data/site';
+import WhatsappIcon from './WhatsappIcon.astro';
+import logoHeader from '../assets/images/logo-header.webp';
+---
+
+<header class="sticky top-0 z-40 w-full bg-white shadow-[0_2px_12px_rgba(0,0,0,0.06)]">
+  <div class="mx-auto flex h-[88px] lg:h-[90px] max-w-[1320px] items-center justify-between gap-4 px-5 lg:px-8">
+    <!-- Logo -->
+    <a href="/" class="inline-flex shrink-0 items-center focus-visible:rounded-md" aria-label={`${SITE.name} - Página inicial`}>
+      <Image
+        src={logoHeader}
+        alt="Dr. Fábio Hirata - Ortopedia e Traumatologia, Cirurgia do Pé e Tornozelo"
+        width={260}
+        height={48}
+        quality={90}
+        loading="eager"
+        decoding="async"
+        fetchpriority="low"
+        class="h-auto w-[210px] sm:w-[245px] lg:w-[260px]"
+      />
+    </a>
+
+    <!-- Desktop Navigation -->
+    <nav aria-label="Menu principal" class="hidden lg:flex items-center gap-7 xl:gap-8">
+      {NAV_LINKS.map((item) => (
+        <a
+          href={item.href}
+          class="font-heading text-[15px] font-normal text-[#333333] transition-colors duration-200 hover:text-[#001F3F]"
+        >
+          {item.label}
+        </a>
+      ))}
+    </nav>
+
+    <!-- Desktop WhatsApp CTA -->
+    <div class="hidden lg:block shrink-0">
+      <a
+        href={SITE.doctor.whatsappUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="capturar-whatsapp whatsapp agendar-consulta inline-flex items-center justify-center gap-2.5 rounded-full border-[1.5px] border-[#128740] bg-white px-6 py-2.5 text-center font-heading text-[13.5px] font-medium leading-[1.2] text-[#128740] transition-all duration-200 hover:bg-[#128740] hover:text-white active:scale-[0.98]"
+      >
+        <WhatsappIcon size={16} />
+        <span class="whatsapp agendar-consulta max-w-[140px]">Agende sua consulta particular</span>
+      </a>
+    </div>
+
+    <!-- Mobile Hamburger Button -->
+    <button
+      type="button"
+      id="mobile-menu-toggle"
+      aria-label="Abrir menu de navegação"
+      aria-expanded="false"
+      aria-controls="mobile-menu-drawer"
+      class="inline-flex h-11 w-11 items-center justify-center rounded-lg text-[#001F3F] transition-colors hover:bg-[#F3F3F3] lg:hidden"
+    >
+      <svg id="icon-menu-open" aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+        <line x1="3" y1="6" x2="21" y2="6" />
+        <line x1="3" y1="12" x2="21" y2="12" />
+        <line x1="3" y1="18" x2="21" y2="18" />
+      </svg>
+      <svg id="icon-menu-close" aria-hidden="true" class="hidden" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+        <line x1="6" y1="6" x2="18" y2="18" />
+        <line x1="18" y1="6" x2="6" y2="18" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Mobile Drawer -->
+  <div
+    id="mobile-menu-drawer"
+    class="hidden border-t border-slate-100 bg-white px-6 pb-6 pt-3 shadow-lg lg:hidden"
+  >
+    <nav aria-label="Menu mobile" class="flex flex-col divide-y divide-slate-100">
+      {NAV_LINKS.map((item) => (
+        <a
+          href={item.href}
+          class="mobile-nav-link py-3.5 font-heading text-[16px] font-medium text-[#001F3F] transition-colors hover:text-[#92B2BA]"
+        >
+          {item.label}
+        </a>
+      ))}
+    </nav>
+    <div class="mt-5">
+      <a
+        href={SITE.doctor.whatsappUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="capturar-whatsapp whatsapp agendar-consulta flex w-full items-center justify-center gap-2.5 rounded-full bg-[#128740] px-5 py-3.5 font-heading text-[14.5px] font-semibold text-white shadow-sm transition-transform duration-200 hover:bg-[#0E6F34] active:scale-[0.98]"
+      >
+        <WhatsappIcon size={18} />
+        <span class="whatsapp agendar-consulta">Agende sua consulta particular</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<script>
+  function initMobileMenu() {
+    const btn = document.getElementById('mobile-menu-toggle');
+    const drawer = document.getElementById('mobile-menu-drawer');
+    const iconOpen = document.getElementById('icon-menu-open');
+    const iconClose = document.getElementById('icon-menu-close');
+    if (!btn || !drawer || btn.dataset.bound === 'true') return;
+    btn.dataset.bound = 'true';
+
+    const closeDrawer = () => {
+      drawer.classList.add('hidden');
+      btn.setAttribute('aria-expanded', 'false');
+      iconOpen?.classList.remove('hidden');
+      iconClose?.classList.add('hidden');
+    };
+
+    btn.addEventListener('click', () => {
+      const isHidden = drawer.classList.toggle('hidden');
+      btn.setAttribute('aria-expanded', String(!isHidden));
+      iconOpen?.classList.toggle('hidden', !isHidden);
+      iconClose?.classList.toggle('hidden', isHidden);
+    });
+
+    drawer.querySelectorAll('.mobile-nav-link').forEach((link) => {
+      link.addEventListener('click', closeDrawer);
+    });
+  }
+
+  initMobileMenu();
+  document.addEventListener('astro:after-swap', initMobileMenu);
+</script>

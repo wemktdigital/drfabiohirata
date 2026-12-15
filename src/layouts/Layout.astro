@@ -1,0 +1,279 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import { SITE } from '../data/site';
+import { getOptimizedHeroImages } from '../utils/heroImages';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import WhatsAppFloat from '../components/WhatsAppFloat.astro';
+import '../styles/global.css';
+import poppins400Url from '@fontsource/poppins/files/poppins-latin-400-normal.woff2?url';
+import inter700Url from '@fontsource/inter/files/inter-latin-700-normal.woff2?url';
+
+interface Props {
+  title?: string;
+  description?: string;
+  canonicalPath?: string;
+  noindex?: boolean;
+  preloadHero?: boolean;
+  hideChrome?: boolean;
+  deferGtm?: boolean;
+  bodyClass?: string;
+  schema?: Record<string, unknown>;
+  preloadFonts?: boolean;
+}
+
+const {
+  title = SITE.defaultTitle,
+  description = SITE.defaultDescription,
+  canonicalPath,
+  noindex = false,
+  preloadHero = false,
+  hideChrome = false,
+  deferGtm = true,
+  bodyClass = 'min-h-screen flex flex-col bg-white text-[#333333]',
+  schema,
+  preloadFonts = false,
+} = Astro.props;
+
+const heroImages = preloadHero ? await getOptimizedHeroImages() : null;
+
+const canonicalUrl = canonicalPath
+  ? new URL(canonicalPath, SITE.url).href
+  : new URL(Astro.url.pathname, SITE.url).href;
+
+const physicianJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Physician',
+  name: SITE.doctor.name,
+  alternateName: SITE.doctor.fullName,
+  description: SITE.defaultDescription,
+  url: SITE.url,
+  telephone: '+55-11-97696-6786',
+  email: SITE.doctor.email,
+  medicalSpecialty: 'Orthopedic',
+  sameAs: [SITE.doctor.instagramUrl, SITE.doctor.youtubeUrl],
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: SITE.doctor.address.street,
+    addressLocality: SITE.doctor.address.city,
+    addressRegion: SITE.doctor.address.state,
+    postalCode: SITE.doctor.address.postalCode,
+    addressCountry: SITE.doctor.address.country,
+  },
+  aggregateRating: {
+    '@type': 'AggregateRating',
+    ratingValue: SITE.doctor.rating,
+    reviewCount: String(SITE.doctor.reviewsCount),
+  },
+};
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <meta name="theme-color" content="#001F3F" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:image" content={`${SITE.url}/favicon.png`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+
+    {heroImages && (
+      <>
+        <link
+          rel="preload"
+          as="image"
+          href={heroImages.mobile.src}
+          type="image/webp"
+          media="(max-width: 767px)"
+          fetchpriority="high"
+        />
+        <link
+          rel="preload"
+          as="image"
+          href={heroImages.desktop.src}
+          type="image/webp"
+          media="(min-width: 768px)"
+          fetchpriority="high"
+        />
+      </>
+    )}
+
+    {preloadFonts && (
+      <>
+        <link rel="preload" as="font" type="font/woff2" href={inter700Url} crossorigin />
+        <link rel="preload" as="font" type="font/woff2" href={poppins400Url} crossorigin />
+      </>
+    )}
+
+    <slot name="head" />
+
+    <script type="application/ld+json" set:html={JSON.stringify(physicianJsonLd)} />
+    {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
+
+    {SITE.gtmId && (
+      <script is:inline define:vars={{ gtmId: SITE.gtmId, secondaryGtmId: SITE.secondaryGtmId, deferGtm }}>
+        (function () {
+          if (window.__fhGtmInit) return;
+          window.__fhGtmInit = true;
+          var loaded = false;
+          function injectGtm(id) {
+            if (!id) return;
+            (function (w, d, s, l, i) {
+              w[l] = w[l] || [];
+              w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+              var f = d.getElementsByTagName(s)[0],
+                j = d.createElement(s),
+                dl = l != 'dataLayer' ? '&l=' + l : '';
+              j.async = true;
+              j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+              f.parentNode.insertBefore(j, f);
+            })(window, document, 'script', 'dataLayer', id);
+          }
+          function loadAllGtm() {
+            if (loaded) return;
+            loaded = true;
+            injectGtm(gtmId);
+            if (secondaryGtmId && secondaryGtmId !== gtmId) {
+              injectGtm(secondaryGtmId);
+            }
+          }
+          if (!deferGtm) {
+            loadAllGtm();
+            return;
+          }
+          var evts = ['scroll', 'touchstart', 'click', 'mousemove', 'keydown'];
+          function onInteraction() {
+            loadAllGtm();
+            for (var k = 0; k < evts.length; k++) {
+              window.removeEventListener(evts[k], onInteraction, { passive: true });
+            }
+          }
+          for (var k = 0; k < evts.length; k++) {
+            window.addEventListener(evts[k], onInteraction, { passive: true });
+          }
+          if ('requestIdleCallback' in window) {
+            requestIdleCallback(function () {
+              setTimeout(loadAllGtm, 3500);
+            });
+          } else {
+            setTimeout(loadAllGtm, 3500);
+          }
+        })();
+      </script>
+    )}
+    <ClientRouter />
+  </head>
+  <body class={bodyClass}>
+    {SITE.gtmId && (
+      <noscript>
+        <iframe
+          src={`https://www.googletagmanager.com/ns.html?id=${SITE.gtmId}`}
+          height="0"
+          width="0"
+          style="display:none;visibility:hidden"
+        ></iframe>
+        {SITE.secondaryGtmId && SITE.secondaryGtmId !== SITE.gtmId && (
+          <iframe
+            src={`https://www.googletagmanager.com/ns.html?id=${SITE.secondaryGtmId}`}
+            height="0"
+            width="0"
+            style="display:none;visibility:hidden"
+          ></iframe>
+        )}
+      </noscript>
+    )}
+
+    {!hideChrome && (
+      <a href="#conteudo" class="skip-link">
+        Ir para o conteúdo
+      </a>
+    )}
+
+    {!hideChrome && <Header />}
+
+    <main id="conteudo" class="flex-1">
+      <slot />
+    </main>
+
+    {!hideChrome && <Footer />}
+    {!hideChrome && <WhatsAppFloat />}
+
+    <script is:inline>
+      (function () {
+        function syncTrackingClasses() {
+          var map = [
+            ['.capturar-whatsapp', ['whatsapp', 'agendar-consulta']],
+            ['.capturar-telefone', ['telefone']],
+          ];
+          for (var m = 0; m < map.length; m++) {
+            var els = document.querySelectorAll(map[m][0]);
+            var classes = map[m][1];
+            for (var i = 0; i < els.length; i++) {
+              for (var c = 0; c < classes.length; c++) {
+                els[i].classList.add(classes[c]);
+              }
+              var children = els[i].querySelectorAll('*');
+              for (var j = 0; j < children.length; j++) {
+                for (var k = 0; k < classes.length; k++) {
+                  children[j].classList.add(classes[k]);
+                }
+              }
+            }
+          }
+        }
+
+        function initYoutubeFacades() {
+          var facades = document.querySelectorAll('.yt-facade[data-yt-id]');
+          for (var i = 0; i < facades.length; i++) {
+            var el = facades[i];
+            if (el.getAttribute('data-yt-bound') === 'true') continue;
+            el.setAttribute('data-yt-bound', 'true');
+            var activate = function (target) {
+              var id = target.getAttribute('data-yt-id');
+              if (!id) return;
+              var iframe = document.createElement('iframe');
+              iframe.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0';
+              iframe.title = 'Vídeo educativo do Dr. Fábio Hirata';
+              iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+              iframe.allowFullscreen = true;
+              iframe.className = 'h-full w-full border-0';
+              target.innerHTML = '';
+              target.appendChild(iframe);
+            };
+            el.addEventListener('click', function () {
+              activate(this);
+            });
+            el.addEventListener('keydown', function (ev) {
+              if (ev.key === 'Enter' || ev.key === ' ') {
+                ev.preventDefault();
+                activate(this);
+              }
+            });
+          }
+        }
+
+        function onReady() {
+          syncTrackingClasses();
+          initYoutubeFacades();
+        }
+
+        onReady();
+        document.addEventListener('astro:page-load', onReady);
+      })();
+    </script>
+  </body>
+</html>

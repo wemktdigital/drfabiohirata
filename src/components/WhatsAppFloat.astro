@@ -1,0 +1,14 @@
+---
+import { SITE } from '../data/site';
+import WhatsappIcon from './WhatsappIcon.astro';
+---
+
+<a
+  href={SITE.doctor.whatsappUrl}
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label="Agendar consulta pelo WhatsApp com o Dr. Fábio Hirata"
+  class="capturar-whatsapp whatsapp agendar-consulta fixed right-5 bottom-5 z-50 inline-flex h-14 w-14 items-center justify-center rounded-full bg-[#24D165] text-white shadow-[0_6px_22px_rgba(36,209,101,0.45)] ring-2 ring-white transition-transform duration-200 hover:scale-105 hover:bg-[#1DB956] active:scale-[0.95]"
+>
+  <WhatsappIcon size={28} />
+</a>

@@ -1,0 +1,80 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+
+const allPosts = await getCollection('blog', (entry) => !entry.data.hidden && !entry.data.draft);
+const latestPosts = allPosts
+  .sort((a, b) => {
+    const da = a.data.date ? a.data.date.getTime() : 0;
+    const db = b.data.date ? b.data.date.getTime() : 0;
+    return db - da;
+  })
+  .slice(0, 6);
+---
+
+<section
+  id="blog"
+  class="bg-white py-16 md:py-24 [content-visibility:auto] [contain-intrinsic-size:auto_760px]"
+>
+  <div class="mx-auto max-w-[1220px] px-6 lg:px-10">
+    <div class="text-center mb-12">
+      <p class="font-heading text-[20px] font-medium text-[#547781]">Blog</p>
+      <h2 class="mt-2 font-heading text-[30px] md:text-[32px] font-bold text-[#001F3F]">
+        Saiba mais
+      </h2>
+    </div>
+
+    <div class="grid grid-cols-1 gap-x-9 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
+      {latestPosts.map((post) => (
+        <article class="flex flex-col justify-between">
+          <div>
+            {post.data.img && (
+              <a
+                href={`/${post.id}/`}
+                class="mb-4 block aspect-[16/10] overflow-hidden rounded-xl bg-[#F3F3F3]"
+                aria-hidden="true"
+                tabindex="-1"
+              >
+                <Image
+                  src={post.data.img}
+                  alt=""
+                  width={560}
+                  height={350}
+                  loading="lazy"
+                  decoding="async"
+                  class="h-full w-full object-cover"
+                />
+              </a>
+            )}
+            <h3 class="font-heading text-[17.5px] font-semibold leading-[1.38] text-[#034686]">
+              <a href={`/${post.id}/`} class="transition-colors hover:text-[#001F3F]">
+                {post.data.title}
+              </a>
+            </h3>
+            <p class="mt-3 font-body text-[14px] leading-[1.7] text-[#4B4B4B]">
+              {post.data.excerpt || post.data.description || ''}
+            </p>
+          </div>
+
+          <div class="mt-4">
+            <a
+              href={`/${post.id}/`}
+              class="inline-flex items-center gap-1 py-1.5 font-heading text-[14px] font-semibold text-[#007975] transition-colors hover:text-[#005E5B]"
+            >
+              <span>Leia mais »</span>
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <div class="mt-14 text-center">
+      <a
+        href="/blog/"
+        class="inline-flex items-center justify-center rounded-full border border-[#001F3F]/25 bg-transparent px-10 py-4 font-heading text-[15px] font-medium text-[#001F3F] transition-all duration-200 hover:border-[#001F3F] hover:bg-[#001F3F] hover:text-white active:scale-[0.98]"
+      >
+        Veja todos
+      </a>
+    </div>
+  </div>
+</section>

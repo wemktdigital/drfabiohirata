@@ -1,0 +1,33 @@
+---
+import Layout from '../layouts/Layout.astro';
+import HeroSection from '../components/HeroSection.astro';
+import FormacaoSection from '../components/FormacaoSection.astro';
+import PatologiasSection from '../components/PatologiasSection.astro';
+import DiferenciaisSection from '../components/DiferenciaisSection.astro';
+import EstruturaSection from '../components/EstruturaSection.astro';
+import BlogHomeSection from '../components/BlogHomeSection.astro';
+import ReviewsSection from '../components/ReviewsSection.astro';
+import ContatoSection from '../components/ContatoSection.astro';
+import { SITE } from '../data/site';
+---
+
+<Layout
+  title="Dr Fábio Hirata - Consulta Particular - Dr. Fábio Hirata"
+  description={SITE.defaultDescription}
+  canonicalPath="/dr-fabio-hirata-consulta-particular/"
+  preloadHero={true}
+>
+  <HeroSection
+    title="Consulta Particular com Ortopedista Especialista em Pé e Tornozelo"
+    eyebrow="Médico ortopedista em São Paulo"
+    subtitle="Agende seu ortopedista hoje mesmo, de forma rápida e simples pelo WhatsApp."
+    ctaLabel="Agende sua consulta particular"
+  />
+  <FormacaoSection ctaLabel="Agende sua consulta particular" />
+  <PatologiasSection showHeading={true} columns={4} limit={8} />
+  <DiferenciaisSection />
+  <EstruturaSection />
+  <BlogHomeSection />
+  <ReviewsSection />
+  <ContatoSection />
+</Layout>

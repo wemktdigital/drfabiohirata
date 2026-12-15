@@ -1,0 +1,28 @@
+---
+import Layout from '../layouts/Layout.astro';
+import HeroSection from '../components/HeroSection.astro';
+import FormacaoSection from '../components/FormacaoSection.astro';
+import PatologiasSection from '../components/PatologiasSection.astro';
+import DiferenciaisSection from '../components/DiferenciaisSection.astro';
+import EstruturaSection from '../components/EstruturaSection.astro';
+import BlogHomeSection from '../components/BlogHomeSection.astro';
+import ReviewsSection from '../components/ReviewsSection.astro';
+import ContatoSection from '../components/ContatoSection.astro';
+import { SITE } from '../data/site';
+---
+
+<Layout
+  title={SITE.defaultTitle}
+  description={SITE.defaultDescription}
+  canonicalPath="/"
+  preloadHero={true}
+>
+  <HeroSection />
+  <FormacaoSection />
+  <PatologiasSection showHeading={true} columns={4} />
+  <DiferenciaisSection />
+  <EstruturaSection />
+  <BlogHomeSection />
+  <ReviewsSection />
+  <ContatoSection />
+</Layout>

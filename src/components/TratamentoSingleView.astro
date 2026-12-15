@@ -1,0 +1,121 @@
+---
+import { SITE } from '../data/site';
+import type { ContentBlock } from '../data/tratamentos';
+import TratamentoHero from './TratamentoHero.astro';
+import FormacaoSection from './FormacaoSection.astro';
+import DiferenciaisSection from './DiferenciaisSection.astro';
+import EstruturaSection from './EstruturaSection.astro';
+import ReviewsSection from './ReviewsSection.astro';
+import ContatoSection from './ContatoSection.astro';
+import WhatsappIcon from './WhatsappIcon.astro';
+
+interface Props {
+  title: string;
+  contentHeading?: string;
+  blocks: ContentBlock[];
+  ctaHref?: string;
+}
+
+const {
+  title,
+  contentHeading = title,
+  blocks,
+  ctaHref = SITE.doctor.whatsappUrl,
+} = Astro.props;
+
+const isExternal = ctaHref.startsWith('http');
+---
+
+<TratamentoHero title={title} ctaHref={ctaHref} />
+
+<section class="bg-white py-14 md:py-20">
+  <div class="mx-auto max-w-[1000px] px-6 lg:px-10">
+    <div class="text-center mb-10">
+      <p class="font-heading text-[15px] font-medium text-[#4B4B4B]">Saiba Mais</p>
+      <h2 class="mt-2 font-heading text-[28px] md:text-[36px] font-bold text-[#222222]">
+        {contentHeading}
+      </h2>
+    </div>
+
+    <div class="blog-article-body">
+      {blocks.map((block) => {
+        if (block.type === 'heading') {
+          return <h3>{block.text}</h3>;
+        }
+        if (block.type === 'paragraph') {
+          return (
+            <p>
+              {block.segments.map((seg) =>
+                seg.href ? (
+                  <a href={seg.href}>{seg.text}</a>
+                ) : seg.bold ? (
+                  <strong>{seg.text}</strong>
+                ) : (
+                  seg.text
+                )
+              )}
+            </p>
+          );
+        }
+        if (block.type === 'list') {
+          return (
+            <ul>
+              {block.items.map((item) => (
+                <li>
+                  {typeof item === 'string'
+                    ? item
+                    : item.map((seg) =>
+                        seg.href ? (
+                          <a href={seg.href}>{seg.text}</a>
+                        ) : seg.bold ? (
+                          <strong>{seg.text}</strong>
+                        ) : (
+                          seg.text
+                        )
+                      )}
+                </li>
+              ))}
+            </ul>
+          );
+        }
+        if (block.type === 'cta') {
+          const isCtaExternal = block.href.startsWith('http');
+          return (
+            <div class="mt-7 mb-4">
+              <a
+                href={block.href}
+                target={isCtaExternal ? '_blank' : undefined}
+                rel={isCtaExternal ? 'noopener noreferrer' : undefined}
+                data-astro-reload={!isCtaExternal ? '' : undefined}
+                class="blog-wa-btn capturar-whatsapp whatsapp agendar-consulta"
+              >
+                <WhatsappIcon size={18} />
+                <span class="whatsapp agendar-consulta">{block.label}</span>
+              </a>
+            </div>
+          );
+        }
+        return null;
+      })}
+    </div>
+
+    <div class="mt-10 text-center">
+      <a
+        href={ctaHref}
+        target={isExternal ? '_blank' : undefined}
+        rel={isExternal ? 'noopener noreferrer' : undefined}
+        data-astro-reload={!isExternal ? '' : undefined}
+        class="capturar-whatsapp whatsapp agendar-consulta inline-flex items-center justify-center gap-2.5 rounded-full bg-[#128740] px-11 py-4 font-heading text-[15.5px] font-semibold text-white shadow-[0_8px_22px_rgba(18,135,64,0.3)] transition-all duration-200 hover:bg-[#0E6F34] active:scale-[0.98]"
+      >
+        <WhatsappIcon size={18} />
+        <span class="whatsapp agendar-consulta">Agendar atendimento</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<FormacaoSection ctaHref={ctaHref} />
+<DiferenciaisSection />
+<EstruturaSection description="Faça-me uma visita e conheça nossa estrutura totalmente preparada para seu melhor atendimento." />
+<ReviewsSection />
+<ContatoSection />
