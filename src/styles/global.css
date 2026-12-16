@@ -1,23 +1,16 @@
 @import "tailwindcss";
 
-/* Fontes locais via @fontsource (zero dependencia externa do Google Fonts) */
-@import "@fontsource/inter/300.css";
+/* Fontes locais via @fontsource — só os pesos usados na UI (menos disputa com o LCP) */
 @import "@fontsource/inter/400.css";
 @import "@fontsource/inter/500.css";
 @import "@fontsource/inter/600.css";
 @import "@fontsource/inter/700.css";
 
-@import "@fontsource/poppins/300.css";
 @import "@fontsource/poppins/400.css";
 @import "@fontsource/poppins/500.css";
 @import "@fontsource/poppins/600.css";
 
 @import "@fontsource/roboto-slab/400.css";
-@import "@fontsource/roboto-slab/500.css";
-
-@import "@fontsource/montserrat/500.css";
-@import "@fontsource/montserrat/600.css";
-@import "@fontsource/montserrat/700.css";
 
 /* Fallbacks com metricas ajustadas (evita CLS na troca de fonte / font-display: swap) */
 @font-face {
@@ -58,7 +51,7 @@
   --font-heading: "Inter", "Inter Fallback", ui-sans-serif, system-ui, sans-serif;
   --font-body: "Poppins", "Poppins Fallback", ui-sans-serif, system-ui, sans-serif;
   --font-banner: "Roboto Slab", "Inter", Georgia, serif;
-  --font-ui: "Montserrat", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-ui: "Inter", "Inter Fallback", ui-sans-serif, system-ui, sans-serif;
 
   --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
 }

@@ -21,6 +21,7 @@ const { item } = Astro.props;
   title={item.seoTitle}
   description={item.seoDescription}
   canonicalPath={`/tratamentos/${item.slug}/`}
+  preloadAvatar={true}
 >
   <TratamentoSingleView
     title={item.title}

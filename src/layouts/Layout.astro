@@ -1,13 +1,10 @@
 ---
-import { ClientRouter } from 'astro:transitions';
 import { SITE } from '../data/site';
-import { getOptimizedHeroImages } from '../utils/heroImages';
+import { getOptimizedAvatar, getOptimizedHeroImages } from '../utils/heroImages';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import WhatsAppFloat from '../components/WhatsAppFloat.astro';
 import '../styles/global.css';
-import poppins400Url from '@fontsource/poppins/files/poppins-latin-400-normal.woff2?url';
-import inter700Url from '@fontsource/inter/files/inter-latin-700-normal.woff2?url';
 
 interface Props {
   title?: string;
@@ -15,11 +12,11 @@ interface Props {
   canonicalPath?: string;
   noindex?: boolean;
   preloadHero?: boolean;
+  preloadAvatar?: boolean;
   hideChrome?: boolean;
   deferGtm?: boolean;
   bodyClass?: string;
   schema?: Record<string, unknown>;
-  preloadFonts?: boolean;
 }
 
 const {
@@ -28,14 +25,15 @@ const {
   canonicalPath,
   noindex = false,
   preloadHero = false,
+  preloadAvatar = false,
   hideChrome = false,
   deferGtm = true,
   bodyClass = 'min-h-screen flex flex-col bg-white text-[#333333]',
   schema,
-  preloadFonts = false,
 } = Astro.props;
 
 const heroImages = preloadHero ? await getOptimizedHeroImages() : null;
+const avatarImage = preloadAvatar ? await getOptimizedAvatar() : null;
 
 const canonicalUrl = canonicalPath
   ? new URL(canonicalPath, SITE.url).href
@@ -112,11 +110,14 @@ const physicianJsonLd = {
       </>
     )}
 
-    {preloadFonts && (
-      <>
-        <link rel="preload" as="font" type="font/woff2" href={inter700Url} crossorigin />
-        <link rel="preload" as="font" type="font/woff2" href={poppins400Url} crossorigin />
-      </>
+    {avatarImage && (
+      <link
+        rel="preload"
+        as="image"
+        href={avatarImage.src}
+        type="image/webp"
+        fetchpriority="high"
+      />
     )}
 
     <slot name="head" />
@@ -165,17 +166,9 @@ const physicianJsonLd = {
           for (var k = 0; k < evts.length; k++) {
             window.addEventListener(evts[k], onInteraction, { passive: true });
           }
-          if ('requestIdleCallback' in window) {
-            requestIdleCallback(function () {
-              setTimeout(loadAllGtm, 3500);
-            });
-          } else {
-            setTimeout(loadAllGtm, 3500);
-          }
         })();
       </script>
     )}
-    <ClientRouter />
   </head>
   <body class={bodyClass}>
     {SITE.gtmId && (
@@ -271,8 +264,11 @@ const physicianJsonLd = {
           initYoutubeFacades();
         }
 
-        onReady();
-        document.addEventListener('astro:page-load', onReady);
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', onReady);
+        } else {
+          onReady();
+        }
       })();
     </script>
   </body>

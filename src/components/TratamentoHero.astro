@@ -1,8 +1,7 @@
 ---
-import { Image } from 'astro:assets';
 import { SITE } from '../data/site';
 import WhatsappIcon from './WhatsappIcon.astro';
-import drFabioAvatar from '../assets/images/dr-fabio-avatar.webp';
+import { getOptimizedAvatar } from '../utils/heroImages';
 
 interface Props {
   title: string;
@@ -11,6 +10,7 @@ interface Props {
 
 const { title, ctaHref = SITE.doctor.whatsappUrl } = Astro.props;
 const isExternal = ctaHref.startsWith('http');
+const avatar = await getOptimizedAvatar();
 ---
 
 <section
@@ -19,11 +19,11 @@ const isExternal = ctaHref.startsWith('http');
 >
   <div class="mx-auto max-w-[960px] px-6 flex flex-col items-center">
     <div class="h-[175px] w-[175px] sm:h-[200px] sm:w-[200px] overflow-hidden rounded-full bg-[#333333] shadow-[0_10px_28px_rgba(0,0,0,0.22)]">
-      <Image
-        src={drFabioAvatar}
+      <img
+        src={avatar.src}
         alt="Dr. Fábio Hirata - Ortopedia e Traumatologia"
-        width={240}
-        height={240}
+        width={avatar.attributes.width}
+        height={avatar.attributes.height}
         loading="eager"
         decoding="sync"
         fetchpriority="high"

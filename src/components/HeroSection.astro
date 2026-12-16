@@ -29,12 +29,10 @@ const heroImages = await getOptimizedHeroImages();
     <img
       src={heroImages.mobile.src}
       alt="Dr. Fábio Hirata - Ortopedista Especialista em Pé e Tornozelo em São Paulo"
-      width={1536}
-      height={1025}
       loading="eager"
       decoding="sync"
       fetchpriority="high"
-      class="h-full w-full object-cover object-[66%_12%] md:object-center"
+      class="h-full w-full object-cover object-[66%_12%] md:object-center !max-w-none !aspect-auto"
     />
   </picture>
 
@@ -59,7 +57,7 @@ const heroImages = await getOptimizedHeroImages();
         {eyebrow}
       </p>
 
-      <p class="mt-5 max-w-[500px] font-heading text-[14.5px] md:text-[15px] font-light leading-[1.65] text-white/90">
+      <p class="mt-5 max-w-[500px] font-heading text-[14.5px] md:text-[15px] font-normal leading-[1.65] text-white/90">
         {subtitle}
       </p>
 
